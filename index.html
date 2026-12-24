@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>ATLAS | أطلس</title>
+<style>
+:root{--bg:#07111f;--panel:#101d30;--panel2:#14243a;--line:#243750;--blue:#35a8ff;--cyan:#76d5ff;--text:#edf6ff;--muted:#91a8c2;--green:#57d6a0;--gold:#ffc96b;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#102d4a 0,transparent 34%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:22px 18px 16px;border-bottom:1px solid var(--line);background:#07111fe8;position:sticky;top:0;z-index:4;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:10px}.logo{font-weight:950;letter-spacing:3px;font-size:25px;color:white}.logo span{color:var(--blue)}.sub{font-size:11px;color:var(--muted);letter-spacing:1px}
+main{max-width:760px;margin:auto;padding:16px 14px 100px}.hero{background:linear-gradient(135deg,#12375a,#102238 60%,#101b2c);border:1px solid #28608b;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 14px 38px #0005}
+.hero-top{display:flex;justify-content:space-between;align-items:center}.rank{border:1px solid #3a91c8;color:#9bdcff;padding:6px 10px;border-radius:30px;font-size:12px}.level{font-size:35px;font-weight:900;margin:8px 0 0}.muted{color:var(--muted);font-size:13px}.bar{height:9px;background:#071523;border-radius:20px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#167dce,#75d7ff);width:0%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px}.stat b{display:block;font-size:20px}.stat small{color:var(--muted)}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}.section-title h2{font-size:17px;margin:0}.pill{font-size:11px;color:#9bdcff;background:#123451;padding:5px 9px;border-radius:20px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{background:linear-gradient(145deg,#142943,#0d1929);border:1px solid var(--line);border-radius:16px;padding:15px;min-height:110px;text-align:right;color:var(--text);cursor:pointer}.tile strong{display:block;margin:8px 0 4px}.tile span{font-size:12px;color:var(--muted)}
+button{font:inherit;cursor:pointer}.primary{background:linear-gradient(90deg,#0878c9,#25a9f2);color:white;border:0;padding:12px 15px;border-radius:12px;font-weight:800}.secondary{background:#142941;color:#dcefff;border:1px solid #31506e;padding:10px 13px;border-radius:11px}.danger{color:#ffb3b3;border-color:#74434a;background:#301d27}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#081321f2;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
+nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:5px 8px;min-width:55px}nav button.active{color:#78cfff}nav .ico{display:block;font-size:19px;margin-bottom:2px}
+.view{display:none}.view.active{display:block}.list{display:grid;gap:9px}.item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;justify-content:space-between;align-items:center;gap:10px}.item h3{margin:0 0 4px;font-size:14px}.item p{margin:0;color:var(--muted);font-size:12px}
+.detail-head{background:linear-gradient(135deg,#12385a,#101c2c);border:1px solid #2a5e85;border-radius:18px;padding:17px;margin-bottom:12px}.exercise{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;margin:9px 0}.exercise h3{margin:0 0 7px;font-size:15px}.exercise p{margin:5px 0;color:var(--muted);font-size:13px;line-height:1.6}.tag{display:inline-block;font-size:11px;color:#9bdcff;background:#123451;border-radius:20px;padding:4px 8px;margin:2px}
+input,select{width:100%;padding:12px;background:#091625;color:var(--text);border:1px solid var(--line);border-radius:10px;margin:6px 0 12px;font:inherit}label{font-size:13px;color:var(--muted)}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.notice{font-size:12px;color:var(--muted);line-height:1.7;background:#0c1a2a;border:1px solid var(--line);padding:12px;border-radius:12px;margin-top:12px}
+.empty{text-align:center;color:var(--muted);padding:28px 10px}.hidden{display:none!important}
+@media(min-width:600px){main{padding-top:22px}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div><div class="logo">ATLAS<span>.</span></div><div class="sub">نظام بناء القوة والتطور</div></div><div class="rank" id="rank">رتبة E</div></div></header>
+<main>
+<section id="home" class="view active">
+ <div class="hero"><div class="hero-top"><span class="muted">ملف الصياد</span><span class="pill">الوضع: عادي</span></div><div class="level">المستوى <span id="level">1</span></div><div class="muted"><span id="xp">0</span> / <span id="nextxp">100</span> نقطة خبرة</div><div class="bar"><i id="xpbar"></i></div><div class="muted">استمر خطوة بخطوة. التطور الحقيقي يحتاج وقتاً وانتظاماً.</div></div>
+ <div class="stats"><div class="stat"><b id="done">0</b><small>حصص مكتملة</small></div><div class="stat"><b id="streak">0</b><small>أيام الالتزام</small></div><div class="stat"><b id="totalxp">0</b><small>مجموع الخبرة</small></div></div>
+ <div class="section-title"><h2>مهمة اليوم</h2><span class="pill">برنامج منزلي</span></div>
+ <div class="card" id="todayCard"><h3>حصة الجسم الكامل</h3><p class="muted">قوة أساسية • وزن الجسم • بدون معدات</p><button class="primary" onclick="openWorkout('full')">عرض تفاصيل المهمة</button></div>
+ <div class="section-title"><h2>مراكز التدريب</h2></div>
+ <div class="grid">
+  <button class="tile" onclick="openWorkout('upper')">💪<strong>قوة الجزء العلوي</strong><span>الصدر والكتف والذراعان</span></button>
+  <button class="tile" onclick="openWorkout('lower')">🦵<strong>قوة الجزء السفلي</strong><span>الساقان والأرداف</span></button>
+  <button class="tile" onclick="openWorkout('core')">⚡<strong>الجذع والبطن</strong><span>الثبات والتحكم</span></button>
+  <button class="tile" onclick="openWorkout('run')">🏃<strong>الجري والتحمل</strong><span>اللياقة والتنفس</span></button>
+  <button class="tile" onclick="openWorkout('mobility')">🧘<strong>المرونة والتعافي</strong><span>الحركة والاسترجاع</span></button>
+  <button class="tile" onclick="show('tasks')">🎯<strong>كل المهام</strong><span>التدريبات والتحديات</span></button>
+ </div>
+ <div class="notice">تنبيه: هذا نموذج تجريبي. ابدأ بمستوى يناسب قدرتك، وتوقف عند الألم الحاد أو الدوخة. لا توجد عقوبات على الراحة أو التعافي.</div>
+</section>
+
+<section id="tasks" class="view">
+ <div class="section-title"><h2>المهام والتدريبات</h2><span class="pill">كل مهمة لها تفاصيل</span></div>
+ <div class="list" id="taskList"></div>
+</section>
+
+<section id="status" class="view">
+ <div class="section-title"><h2>حالة اللاعب</h2><span class="pill">إحصائيات التطور</span></div>
+ <div class="list" id="attributes"></div>
+ <div class="notice">الإحصائيات هنا تحفيزية وليست قياساً طبياً أو اختباراً علمياً للياقة.</div>
+</section>
+
+<section id="history" class="view">
+ <div class="section-title"><h2>سجل التدريب</h2><span class="pill">محفوظ على هذا الجهاز</span></div>
+ <div class="list" id="historyList"></div>
+</section>
+
+<section id="settings" class="view">
+ <div class="section-title"><h2>الإعدادات والنسخ الاحتياطي</h2></div>
+ <div class="card"><label>اسم اللاعب</label><input id="playerName" placeholder="اكتب اسمك داخل النظام"><button class="primary" onclick="saveName()">حفظ الاسم</button></div>
+ <div class="card" style="margin-top:10px"><h3>البيانات</h3><p class="muted">يتم الحفظ تلقائياً داخل المتصفح على هذا الجهاز.</p><div class="row"><button class="secondary" onclick="exportData()">تصدير نسخة احتياطية</button><button class="secondary" onclick="document.getElementById('importFile').click()">استيراد نسخة</button></div><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)"><button class="secondary danger" style="margin-top:8px;width:100%" onclick="resetData()">إعادة ضبط البيانات</button></div>
+ <div class="notice">النسخة الاحتياطية المحلية لا تضمن استرجاع البيانات إذا حُذف المتصفح أو التطبيق. احتفظ بملف التصدير في مكان آمن.</div>
+</section>
+
+<section id="detail" class="view">
+ <button class="secondary" onclick="show('tasks')">← رجوع إلى المهام</button>
+ <div id="detailContent"></div>
+</section>
+</main>
+<nav>
+<button class="active" data-view="home" onclick="show('home')"><span class="ico">⌂</span>الرئيسية</button>
+<button data-view="tasks" onclick="show('tasks')"><span class="ico">⚔</span>المهام</button>
+<button data-view="status" onclick="show('status')"><span class="ico">◈</span>الحالة</button>
+<button data-view="history" onclick="show('history')"><span class="ico">▤</span>السجل</button>
+<button data-view="settings" onclick="show('settings')"><span class="ico">⚙</span>الإعدادات</button>
+</nav>
+<script>
+const workouts={
+full:{title:"حصة الجسم الكامل",kind:"قوة عامة",xp:50,duration:"25–35 دقيقة",warm:"مشي في المكان 2 دقيقة، تدوير الكتفين والوركين، 10 قرفصاءات سهلة.",cool:"مشي هادئ دقيقتين وتمدد لطيف للساقين والصدر.",items:[
+["تمارين الضغط","3 مجموعات × 6–10 تكرارات","60–90 ثانية","حافظ على جسم مستقيم. إذا كان صعباً ابدأ بضغط الركبتين أو على سطح مرتفع."],
+["القرفصاء","3 × 12 تكراراً","60 ثانية","انزل بتحكم، واجعل الركبتين في اتجاه أصابع القدم."],
+["اندفاع خلفي","2 × 8 لكل ساق","60 ثانية","خطوة للخلف مع ثبات الجذع، واستعمل مدى حركة مريحاً."],
+["رفع الحوض","3 × 12","45–60 ثانية","اضغط عضلات الأرداف وارفع الحوض دون المبالغة في تقويس الظهر."],
+["بلانك","3 × 15–25 ثانية","45 ثانية","شد البطن وحافظ على خط مستقيم دون حبس النفس."]]},
+upper:{title:"قوة الجزء العلوي",kind:"قوة وعضلات",xp:45,duration:"20–30 دقيقة",warm:"مشي خفيف، تدوير الذراعين، ضغط على الحائط 10 مرات.",cool:"تمدد لطيف للصدر والكتفين.",items:[
+["ضغط عادي أو على الركبتين","3 × 6–10","60–90 ثانية","اختر النسخة التي تسمح لك بأداء سليم دون ألم."],
+["ضغط مائل على طاولة ثابتة","2 × 8–12","60 ثانية","استعمل سطحاً ثابتاً لا يتحرك، واجعل الجسم مستقيماً."],
+["رفع الذراعين على شكل Y وT","2 × 10 لكل شكل","45 ثانية","حركة بطيئة وخفيفة لتنشيط عضلات أعلى الظهر والكتفين."],
+["تمرين السوبرمان","2 × 8–10","45 ثانية","ارفع الذراعين والساقين قليلاً دون إجهاد أسفل الظهر."]]},
+lower:{title:"قوة الجزء السفلي",kind:"قوة الساقين",xp:45,duration:"20–30 دقيقة",warm:"مشي في المكان 3 دقائق وقرفصاء خفيفة 8 مرات.",cool:"تمدد لطيف للفخذين والساقين.",items:[
+["القرفصاء","3 × 10–15","60 ثانية","انزل بقدر مريح مع ثبات الكعبين."],
+["اندفاع خلفي","3 × 8 لكل ساق","60 ثانية","تحكم في التوازن ولا تضغط على الركبة."],
+["رفع السمانة","3 × 15","45 ثانية","ارفع الكعبين ببطء ثم انزل بتحكم."],
+["رفع الحوض","3 × 12","45 ثانية","ادفع من الكعبين وشد الأرداف في الأعلى."],
+["جلوس الحائط","2 × 20–30 ثانية","60 ثانية","اسند ظهرك إلى الحائط وتوقف إذا ظهر ألم في الركبة."]]},
+core:{title:"الجذع والبطن",kind:"ثبات وتحكم",xp:35,duration:"15–20 دقيقة",warm:"مشي خفيف وتنفس هادئ وتحريك الحوض.",cool:"استلقاء وتنفس بطيء وتمدد لطيف.",items:[
+["بلانك","3 × 15–30 ثانية","45 ثانية","حافظ على استقامة الجسم وتنفس بشكل طبيعي."],
+["بيرد دوغ","2 × 8 لكل جهة","45 ثانية","مد الذراع والساق المعاكسة دون تدوير الحوض."],
+["ديد بغ","2 × 8 لكل جهة","45 ثانية","حرك الذراع والساق المعاكستين ببطء مع تثبيت أسفل الظهر."],
+["بلانك جانبي على الركبة","2 × 15 ثانية لكل جهة","45 ثانية","ارفع الورك مع الحفاظ على الرقبة مرتاحة."]]},
+run:{title:"الجري والتحمل",kind:"لياقة قلبية",xp:40,duration:"15–25 دقيقة",warm:"مشي سريع 5 دقائق وحركات مفاصل خفيفة.",cool:"مشي بطيء 5 دقائق.",items:[
+["مشي وجري بالتناوب","1 دقيقة جري خفيف + 2 دقيقة مشي × 5","حسب الحاجة","إذا كنت مبتدئاً اجعل الجري مريحاً ويمكنك الكلام أثناءه."],
+["مشي سريع","5 دقائق إضافية عند الحاجة","—","لا ترفع السرعة إذا شعرت بإجهاد غير معتاد."]]},
+mobility:{title:"المرونة والتعافي",kind:"استرجاع",xp:20,duration:"10–15 دقيقة",warm:"لا يحتاج إحماء خاصاً؛ ابدأ بحركات لطيفة.",cool:"تنفس بطيء واسترخاء.",items:[
+["تحريك الكتفين والذراعين","دقيقة واحدة","—","حركات دائرية لطيفة دون دفع المفصل."],
+["تمدد خلف الفخذ","2 × 20 ثانية لكل ساق","—","لا تصل إلى الألم؛ تمدد خفيف فقط."],
+["تمدد الورك","2 × 20 ثانية لكل جهة","—","حافظ على التنفس ولا تضغط على المفصل."],
+["وضعية الطفل","2 × 20 ثانية","—","استرخِ وتوقف إذا سببت الوضعية انزعاجاً."]]}
+};
+let state=JSON.parse(localStorage.getItem("atlas_data")||'{"xp":0,"done":0,"history":[],"name":"","streak":0}');
+function save(){localStorage.setItem("atlas_data",JSON.stringify(state));render()}
+function show(id){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));if(id==="tasks")renderTasks();if(id==="status")renderAttributes();if(id==="history")renderHistory();window.scrollTo(0,0)}
+function openWorkout(id){let w=workouts[id];if(!w)return;let done=state.history.some(x=>x.id===id&&x.date===new Date().toLocaleDateString("ar-MA"));document.getElementById("detailContent").innerHTML=`<div class="detail-head"><span class="tag">${w.kind}</span><span class="tag">+${w.xp} خبرة</span><h2>${w.title}</h2><p class="muted">المدة المتوقعة: ${w.duration}</p></div><div class="exercise"><h3>🔥 الإحماء</h3><p>${w.warm}</p></div>${w.items.map((e,i)=>`<div class="exercise"><h3>${i+1}. ${e[0]}</h3><p><b>المجموعات والتكرارات:</b> ${e[1]}</p><p><b>الراحة:</b> ${e[2]}</p><p>${e[3]}</p></div>`).join("")}<div class="exercise"><h3>🧘 التهدئة</h3><p>${w.cool}</p></div><div class="notice">نفّذ التمرين بجودة وتحكم. إذا لم تستطع إكمال العدد، قلّل التكرارات أو اختر نسخة أسهل. لا تتمرن عبر الألم.</div><button class="primary" style="width:100%;margin-top:12px" ${done?'disabled':''} onclick="completeWorkout('${id}')">${done?'تم تسجيل هذه الحصة اليوم':'إكمال الحصة وتسجيل الإنجاز'}</button>`;show("detail")}
+function completeWorkout(id){let w=workouts[id],today=new Date().toLocaleDateString("ar-MA");if(state.history.some(x=>x.id===id&&x.date===today))return;state.xp+=w.xp;state.done++;state.history.unshift({id,title:w.title,date:today,xp:w.xp});save();openWorkout(id)}
+function renderTasks(){document.getElementById("taskList").innerHTML=Object.entries(workouts).map(([id,w])=>`<div class="item"><div><h3>${w.title}</h3><p>${w.kind} • ${w.duration} • ${w.xp} خبرة</p></div><button class="secondary" onclick="openWorkout('${id}')">التفاصيل</button></div>`).join("")}
+function renderAttributes(){let a=[["القوة","تمارين الجزء العلوي والسفلي"],["الرشاقة","الحركة والتوازن والتحكم"],["التحمل","الجري والمشي السريع"],["الحيوية","التعافي واللياقة العامة"],["الانضباط","الاستمرارية واحترام الجدول"],["المرونة","الحركة والتمدد"]];document.getElementById("attributes").innerHTML=a.map((x,i)=>`<div class="item"><div><h3>${x[0]}</h3><p>${x[1]}</p></div><span class="pill">${Math.min(99,10+state.done*2+i)} / 100</span></div>`).join("")}
+function renderHistory(){document.getElementById("historyList").innerHTML=state.history.length?state.history.map(x=>`<div class="item"><div><h3>${x.title}</h3><p>${x.date}</p></div><span class="pill">+${x.xp} خبرة</span></div>`).join(""):'<div class="empty">مازال ما سجلتي حتى حصة. البداية من هنا!</div>'}
+function render(){let level=Math.floor(state.xp/100)+1,prog=state.xp%100;document.getElementById("level").textContent=level;document.getElementById("xp").textContent=prog;document.getElementById("nextxp").textContent=100;document.getElementById("xpbar").style.width=prog+"%";document.getElementById("done").textContent=state.done;document.getElementById("totalxp").textContent=state.xp;document.getElementById("rank").textContent=level>=30?"رتبة A":level>=15?"رتبة B":level>=7?"رتبة C":level>=3?"رتبة D":"رتبة E";document.getElementById("playerName").value=state.name||""}
+function saveName(){state.name=document.getElementById("playerName").value.trim();save();alert("تم حفظ الاسم")}
+function exportData(){let b=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ATLAS-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.history)||typeof d.xp!=="number")throw 0;state=d;save();alert("تم استيراد النسخة")}catch{alert("ملف النسخة غير صالح")}};r.readAsText(f)}
+function resetData(){if(confirm("واش متأكد؟ غادي تتمسح بيانات التدريب من هذا المتصفح.")){state={xp:0,done:0,history:[],name:"",streak:0};save()}}
+render();renderTasks();
+</script>
+</body></html>
